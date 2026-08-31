@@ -266,7 +266,9 @@ nav{position:sticky;top:0;z-index:40;background:var(--paper);border-top:1px soli
 .film .waiting{position:absolute;font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:#6B7488}
 .film figcaption{font-size:.6rem;letter-spacing:.3em;text-transform:uppercase;color:var(--ink-faint);text-align:center}
 
-.gallery{display:grid;gap:clamp(1rem,2.4vw,1.6rem);grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.gallery{display:grid;gap:clamp(1rem,2.4vw,1.6rem);grid-template-columns:1fr}
+@media(min-width:560px){.gallery{grid-template-columns:repeat(2,1fr)}}
+@media(min-width:940px){.gallery{grid-template-columns:repeat(3,1fr)}}
 .gallery figure{margin:0;display:grid;gap:.75rem}
 .gallery img{width:100%;height:auto}
 .gallery figcaption{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint)}
@@ -633,7 +635,9 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
         <figure><img src="img/door.jpg" alt="Yue and Andrew in the shadow of a carved stone archway"></figure>
         <figure><img src="img/terrace.jpg" alt="Yue and Andrew walking along a terrace above Florence"></figure>
         <figure><img src="img/alley.jpg" alt="Yue and Andrew walking down a narrow sunlit street"></figure>
+        <figure><img src="img/vogue.jpg" alt="Yue and Andrew leaning against a stone column beside a newsstand"></figure>
         <figure><img src="img/bench.jpg" alt="Yue and Andrew on a garden bench in evening light"></figure>
+        <figure><img src="img/roadside.jpg" alt="Yue and Andrew walking at golden hour, her red dress trailing behind"></figure>
       </div>
     </div>
   </div>
@@ -678,7 +682,7 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
 
           <div class="field">
             <label class="label" for="f-notes">Anything we should know</label>
-            <textarea id="f-notes" name="notes" placeholder="Food, access, children, a song you'll want played"></textarea>
+            <textarea id="f-notes" name="notes" placeholder="Dietary requirements, access needs"></textarea>
           </div>
 
           <div class="field">
