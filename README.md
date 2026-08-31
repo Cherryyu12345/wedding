@@ -1,4 +1,4 @@
-# Andrew & Yue — Suzhou, 28 March 2027
+# Yue & Andrew — Suzhou, 28 March 2027
 
 Save-the-date site. Static, no build step.
 
