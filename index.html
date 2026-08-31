@@ -888,8 +888,14 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
     if (controller) { opts.signal = controller.signal; }
 
     fetch(ENDPOINT, opts).then(function (res) {
-      if (!res.ok) { throw new Error('status ' + res.status); }
-      return res.json().catch(function () { return {}; });
+      return res.json().catch(function () { return {}; }).then(function (data) {
+        // the endpoint answers 200 even when it refuses the submission,
+        // so the body is the only trustworthy signal
+        if (!res.ok || String(data.success) !== 'true') {
+          throw new Error(data.message || ('status ' + res.status));
+        }
+        return data;
+      });
     }).then(function () {
       reset();
       if (doneLine && first) {
