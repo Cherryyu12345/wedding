@@ -312,6 +312,8 @@ legend{padding:0}
   transition:background-color .2s ease,color .2s ease;
 }
 .reply button:hover{background:var(--sapphire);color:var(--paper)}
+.hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
+.reply button[disabled]{opacity:.55;cursor:progress}
 .sent{display:none;gap:1.15rem}
 .sent.is-open{display:grid}
 .sent .draft{
@@ -692,15 +694,25 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
             <input type="text" id="f-arrive" name="arrive" placeholder="Friday the 26th, or no idea yet">
           </div>
 
+          <div class="hp" aria-hidden="true"><label>Leave this empty<input type="text" name="_honey" tabindex="-1" autocomplete="off"></label></div>
+
           <div class="actions">
             <button type="submit">Send your reply</button>
             <p class="hint" id="f-hint">This opens a message to us both, ready to send.</p>
           </div>
         </form>
 
+        <div class="sent" id="rsvp-done" role="status" aria-live="polite">
+          <p class="label blue">Thank you</p>
+          <p id="done-line">Your reply is with us. We'll be in touch with the invitation towards the end of 2026.</p>
+          <div class="row">
+            <button type="button" class="ghost" id="rsvp-another">Send another reply</button>
+          </div>
+        </div>
+
         <div class="sent" id="rsvp-sent" role="status" aria-live="polite">
-          <p class="label blue">Almost there</p>
-          <p>Your mail app should have opened with this ready to go &#8212; <strong>press send and you're done</strong>. If nothing opened, copy it below and send it to either of us.</p>
+          <p class="label blue">One more tap</p>
+          <p>We couldn't reach our inbox from your connection, so we've opened your mail app with this ready to go instead &#8212; <strong>press send and you're done</strong>. If nothing opened, copy it below and send it to either of us.</p>
           <div class="draft" id="rsvp-draft"></div>
           <div class="row">
             <button type="button" class="ghost" id="rsvp-copy">Copy the message</button>
@@ -771,11 +783,16 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
 (function () {
   var form = document.getElementById('rsvp-form');
   if (!form) { return; }
+  var done = document.getElementById('rsvp-done');
   var sent = document.getElementById('rsvp-sent');
   var draftBox = document.getElementById('rsvp-draft');
-  var hint = document.getElementById('f-hint');
-  var TO = 'cherryyu0312@hotmail.com,azhou1998@icloud.com';
-  var lastDraft = '';
+  var doneLine = document.getElementById('done-line');
+  var submitBtn = form.querySelector('button[type=submit]');
+
+  var TO = 'azhou1998@icloud.com';
+  var CC = 'cherryyu0312@hotmail.com';
+  var ENDPOINT = 'https://formsubmit.co/ajax/' + TO;
+  var DASH = String.fromCharCode(8211);
 
   function value(name) {
     var el = form.elements[name];
@@ -785,6 +802,10 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
       return '';
     }
     return (el.value || '').trim();
+  }
+
+  function subjectLine() {
+    return 'RSVP ' + DASH + ' ' + value('name') + ' ' + DASH + ' Yue & Andrew, 28 March 2027';
   }
 
   function compose() {
@@ -798,43 +819,110 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
     return lines.join('\n');
   }
 
-  form.addEventListener('submit', function (e) {
-    e.preventDefault();
-    if (!form.checkValidity()) { form.reportValidity(); return; }
-    lastDraft = compose();
-    var subject = 'RSVP ' + String.fromCharCode(8211) + ' ' + value('name') + ' ' + String.fromCharCode(8211) + ' Yue & Andrew, 28 March 2027';
-    var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastDraft);
-    draftBox.textContent = 'To: ' + TO + '\nSubject: ' + subject + '\n\n' + lastDraft;
-    form.style.display = 'none';
-    sent.classList.add('is-open');
-    sent.scrollIntoView({ block: 'nearest' });
-    window.location.href = href;
-  });
+  function payload() {
+    return {
+      Name: value('name'),
+      Email: value('email'),
+      Coming: value('coming'),
+      Party: value('party') || '(not given)',
+      Notes: value('notes') || '(none)',
+      Arriving: value('arrive') || '(not given)',
+      _subject: subjectLine(),
+      _cc: CC,
+      _replyto: value('email'),
+      _template: 'table',
+      _captcha: 'false'
+    };
+  }
 
-  document.getElementById('rsvp-again').addEventListener('click', function () {
+  function showPanel(el) {
+    form.style.display = 'none';
+    done.classList.remove('is-open');
+    sent.classList.remove('is-open');
+    el.classList.add('is-open');
+    el.scrollIntoView({ block: 'nearest' });
+  }
+
+  function showForm() {
+    done.classList.remove('is-open');
     sent.classList.remove('is-open');
     form.style.display = '';
     form.scrollIntoView({ block: 'nearest' });
+  }
+
+  function fallbackToMail(draft) {
+    var href = 'mailto:' + TO + ',' + CC +
+      '?subject=' + encodeURIComponent(subjectLine()) +
+      '&body=' + encodeURIComponent(draft);
+    draftBox.textContent = 'To: ' + TO + ', ' + CC + '\nSubject: ' + subjectLine() + '\n\n' + draft;
+    showPanel(sent);
+    window.location.href = href;
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    if (value('_honey')) { return; }
+
+    var draft = compose();
+    var first = value('name').split(' ')[0];
+    submitBtn.disabled = true;
+    submitBtn.textContent = 'Sending';
+
+    var controller = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (controller) { controller.abort(); } }, 12000);
+
+    function reset() {
+      clearTimeout(timer);
+      submitBtn.disabled = false;
+      submitBtn.textContent = 'Send your reply';
+    }
+
+    if (!window.fetch) { reset(); fallbackToMail(draft); return; }
+
+    var opts = {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify(payload())
+    };
+    if (controller) { opts.signal = controller.signal; }
+
+    fetch(ENDPOINT, opts).then(function (res) {
+      if (!res.ok) { throw new Error('status ' + res.status); }
+      return res.json().catch(function () { return {}; });
+    }).then(function () {
+      reset();
+      if (doneLine && first) {
+        doneLine.textContent = 'Thank you, ' + first + ', your reply is with us. ' +
+          "We'll be in touch with the invitation towards the end of 2026, and if anything changes before then just write to us.";
+      }
+      showPanel(done);
+      form.reset();
+    }).catch(function () {
+      reset();
+      fallbackToMail(draft);
+    });
   });
+
+  document.getElementById('rsvp-again').addEventListener('click', showForm);
+  document.getElementById('rsvp-another').addEventListener('click', showForm);
 
   document.getElementById('rsvp-copy').addEventListener('click', function () {
     var btn = this;
     var text = draftBox.textContent;
-    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the message'; }, 2200); }
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(done, fallback);
-    } else { fallback(); }
+    function ok() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the message'; }, 2200); }
     function fallback() {
       var ta = document.createElement('textarea');
       ta.value = text; ta.setAttribute('readonly', '');
       ta.style.cssText = 'position:absolute;left:-9999px';
       document.body.appendChild(ta); ta.select();
-      try { document.execCommand('copy'); done(); } catch (err) { btn.textContent = 'Select it above to copy'; }
+      try { document.execCommand('copy'); ok(); } catch (err) { btn.textContent = 'Select it above to copy'; }
       ta.remove();
     }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(ok, fallback);
+    } else { fallback(); }
   });
-
-  if (hint && !('content' in document.createElement('template'))) { hint.textContent = ''; }
 })();
 </script>
 
