@@ -1,0 +1,11 @@
+# Photographs and the film change rarely — cache them hard.
+/img/*
+  Cache-Control: public, max-age=604800
+/film.mp4
+  Cache-Control: public, max-age=604800
+
+# The page itself should pick up edits quickly.
+/
+  Cache-Control: public, max-age=300
+/index.html
+  Cache-Control: public, max-age=300
