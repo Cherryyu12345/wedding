@@ -271,6 +271,56 @@ nav{position:sticky;top:0;z-index:40;background:var(--paper);border-top:1px soli
 .gallery img{width:100%;height:auto}
 .gallery figcaption{font-size:.58rem;letter-spacing:.28em;text-transform:uppercase;color:var(--ink-faint)}
 
+/* &#9472;&#9472; the rsvp form &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
+.form{display:grid;gap:1.75rem}
+.field{display:grid;gap:.55rem}
+.field > .label{color:var(--ink-faint)}
+.hint{font-size:.82rem;color:var(--ink-faint);line-height:1.6}
+.field input[type=text],.field input[type=email],.field input[type=number],.field textarea{
+  font-family:var(--f-body);font-size:1rem;font-weight:300;color:var(--ink);
+  background:var(--paper);border:1px solid var(--rule);border-radius:0;
+  padding:.8rem .9rem;width:100%;line-height:1.6;
+  transition:border-color .18s ease;
+}
+.field textarea{min-height:5.5rem;resize:vertical}
+.field input:focus,.field textarea:focus{outline:none;border-color:var(--sapphire);box-shadow:inset 0 0 0 1px var(--sapphire)}
+.field input::placeholder,.field textarea::placeholder{color:var(--ink-faint);opacity:.75}
+
+fieldset{border:0;margin:0;padding:0;display:grid;gap:.55rem}
+legend{padding:0}
+.choices{display:grid;gap:.5rem;grid-template-columns:1fr}
+@media(min-width:620px){.choices{grid-template-columns:repeat(3,1fr)}}
+.choice{position:relative;display:block}
+.choice input{position:absolute;opacity:0;width:1px;height:1px}
+.choice span{
+  display:block;text-align:center;cursor:pointer;
+  border:1px solid var(--rule);background:var(--paper);
+  padding:.85rem .7rem;font-size:.92rem;line-height:1.4;color:var(--ink-soft);
+  transition:border-color .18s ease,color .18s ease,background-color .18s ease;
+}
+.choice:hover span{border-color:var(--sapphire);color:var(--ink)}
+.choice input:focus-visible + span{outline:1.5px solid var(--sapphire);outline-offset:3px}
+.choice input:checked + span{border-color:var(--sapphire);color:var(--sapphire);background:var(--raised);box-shadow:inset 0 0 0 1px var(--sapphire)}
+
+.form .actions{display:grid;gap:.9rem;justify-items:center;padding-top:.35rem}
+.form button{
+  font-family:var(--f-body);cursor:pointer;background:transparent;
+  border:1px solid var(--sapphire);color:var(--sapphire);
+  padding:.9rem 2.4rem;font-size:.63rem;letter-spacing:.3em;text-transform:uppercase;font-weight:400;
+  transition:background-color .2s ease,color .2s ease;
+}
+.form button:hover{background:var(--sapphire);color:var(--paper)}
+.sent{display:none;gap:1.15rem}
+.sent.is-open{display:grid}
+.sent .draft{
+  background:var(--paper);border:1px solid var(--rule);padding:1.1rem 1.2rem;
+  font-size:.9rem;line-height:1.7;white-space:pre-wrap;color:var(--ink-soft);
+  max-height:16rem;overflow-y:auto;
+}
+.sent .row{display:flex;flex-wrap:wrap;gap:.75rem;align-items:center}
+.sent .ghost{border-color:var(--rule);color:var(--ink-soft)}
+.sent .ghost:hover{background:var(--ink-soft);color:var(--paper);border-color:var(--ink-soft)}
+
 /* &#9472;&#9472; the reply &#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472;&#9472; */
 .reply{
   background:var(--raised);border:1px solid var(--rule);
@@ -600,12 +650,57 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
       </div>
 
       <div class="reply">
-        <p class="label">Reply to</p>
-        <p class="to"><a class="addr" href="mailto:cherryyu0312@hotmail.com,azhou1998@icloud.com?subject=RSVP%20%E2%80%93%20Yue%20%26%20Andrew%2C%2028%20March%202027&body=Everyone%20in%20our%20party%3A%0D%0A%0D%0AComing%20%2F%20not%20coming%3A%0D%0A%0D%0AAnything%20we%20should%20know%20(dietary%2C%20access%2C%20children)%3A%0D%0A%0D%0ARoughly%20when%20you%27d%20arrive%3A%0D%0A%0D%0A">cherryyu0312@hotmail.com</a><br><a class="addr" href="mailto:cherryyu0312@hotmail.com,azhou1998@icloud.com?subject=RSVP%20%E2%80%93%20Yue%20%26%20Andrew%2C%2028%20March%202027&body=Everyone%20in%20our%20party%3A%0D%0A%0D%0AComing%20%2F%20not%20coming%3A%0D%0A%0D%0AAnything%20we%20should%20know%20(dietary%2C%20access%2C%20children)%3A%0D%0A%0D%0ARoughly%20when%20you%27d%20arrive%3A%0D%0A%0D%0A">azhou1998@icloud.com</a></p>
-        <a class="button" href="mailto:cherryyu0312@hotmail.com,azhou1998@icloud.com?subject=RSVP%20%E2%80%93%20Yue%20%26%20Andrew%2C%2028%20March%202027&body=Everyone%20in%20our%20party%3A%0D%0A%0D%0AComing%20%2F%20not%20coming%3A%0D%0A%0D%0AAnything%20we%20should%20know%20(dietary%2C%20access%2C%20children)%3A%0D%0A%0D%0ARoughly%20when%20you%27d%20arrive%3A%0D%0A%0D%0A">Write to us</a>
-        <div class="include">
-          <p class="label">Please include</p>
-          <p>Everyone in your party, by name &#183; whether you're coming &#183; anything we should know about food or access &#183; roughly when you'd arrive</p>
+        <form class="form" id="rsvp-form" novalidate>
+          <div class="field">
+            <label class="label" for="f-name">Your name</label>
+            <input type="text" id="f-name" name="name" autocomplete="name" required placeholder="As we'd write it on a place card">
+          </div>
+
+          <div class="field">
+            <label class="label" for="f-email">Your email</label>
+            <input type="email" id="f-email" name="email" autocomplete="email" required placeholder="So we can send you the invitation">
+          </div>
+
+          <fieldset>
+            <legend class="label">Can you come?</legend>
+            <div class="choices">
+              <label class="choice"><input type="radio" name="coming" value="Joyfully yes" required><span>Joyfully yes</span></label>
+              <label class="choice"><input type="radio" name="coming" value="Sadly no"><span>Sadly no</span></label>
+              <label class="choice"><input type="radio" name="coming" value="Not sure yet"><span>Not sure yet</span></label>
+            </div>
+          </fieldset>
+
+          <div class="field">
+            <label class="label" for="f-party">Who's coming with you</label>
+            <input type="text" id="f-party" name="party" placeholder="Names of everyone in your party, including you">
+            <p class="hint">Leave blank if it's just you, or if you're not sure yet.</p>
+          </div>
+
+          <div class="field">
+            <label class="label" for="f-notes">Anything we should know</label>
+            <textarea id="f-notes" name="notes" placeholder="Food, access, children, a song you'll want played"></textarea>
+          </div>
+
+          <div class="field">
+            <label class="label" for="f-arrive">Roughly when you'd arrive</label>
+            <input type="text" id="f-arrive" name="arrive" placeholder="Friday the 26th, or no idea yet">
+          </div>
+
+          <div class="actions">
+            <button type="submit">Send your reply</button>
+            <p class="hint" id="f-hint">This opens a message to us both, ready to send.</p>
+          </div>
+        </form>
+
+        <div class="sent" id="rsvp-sent" role="status" aria-live="polite">
+          <p class="label blue">Almost there</p>
+          <p>Your mail app should have opened with this ready to go &#8212; <strong>press send and you're done</strong>. If nothing opened, copy it below and send it to either of us.</p>
+          <div class="draft" id="rsvp-draft"></div>
+          <div class="row">
+            <button type="button" class="ghost" id="rsvp-copy">Copy the message</button>
+            <button type="button" class="ghost" id="rsvp-again">Change something</button>
+          </div>
+          <p class="hint"><a class="addr" href="mailto:cherryyu0312@hotmail.com">cherryyu0312@hotmail.com</a> &#183; <a class="addr" href="mailto:azhou1998@icloud.com">azhou1998@icloud.com</a></p>
         </div>
       </div>
 
@@ -665,6 +760,77 @@ footer .sub{font-size:.62rem;letter-spacing:.32em;text-transform:uppercase;color
 })();
 </script>
 
+
+<script>
+(function () {
+  var form = document.getElementById('rsvp-form');
+  if (!form) { return; }
+  var sent = document.getElementById('rsvp-sent');
+  var draftBox = document.getElementById('rsvp-draft');
+  var hint = document.getElementById('f-hint');
+  var TO = 'cherryyu0312@hotmail.com,azhou1998@icloud.com';
+  var lastDraft = '';
+
+  function value(name) {
+    var el = form.elements[name];
+    if (!el) { return ''; }
+    if (el.length && el[0] && el[0].type === 'radio') {
+      for (var i = 0; i < el.length; i++) { if (el[i].checked) { return el[i].value; } }
+      return '';
+    }
+    return (el.value || '').trim();
+  }
+
+  function compose() {
+    var lines = [];
+    lines.push('Name: ' + value('name'));
+    lines.push('Email: ' + value('email'));
+    lines.push('Coming: ' + value('coming'));
+    if (value('party')) { lines.push('Party: ' + value('party')); }
+    if (value('notes')) { lines.push('Notes: ' + value('notes')); }
+    if (value('arrive')) { lines.push('Arriving: ' + value('arrive')); }
+    return lines.join('\n');
+  }
+
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    if (!form.checkValidity()) { form.reportValidity(); return; }
+    lastDraft = compose();
+    var subject = 'RSVP ' + String.fromCharCode(8211) + ' ' + value('name') + ' ' + String.fromCharCode(8211) + ' Yue & Andrew, 28 March 2027';
+    var href = 'mailto:' + TO + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(lastDraft);
+    draftBox.textContent = 'To: ' + TO + '\nSubject: ' + subject + '\n\n' + lastDraft;
+    form.style.display = 'none';
+    sent.classList.add('is-open');
+    sent.scrollIntoView({ block: 'nearest' });
+    window.location.href = href;
+  });
+
+  document.getElementById('rsvp-again').addEventListener('click', function () {
+    sent.classList.remove('is-open');
+    form.style.display = '';
+    form.scrollIntoView({ block: 'nearest' });
+  });
+
+  document.getElementById('rsvp-copy').addEventListener('click', function () {
+    var btn = this;
+    var text = draftBox.textContent;
+    function done() { btn.textContent = 'Copied'; setTimeout(function () { btn.textContent = 'Copy the message'; }, 2200); }
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(done, fallback);
+    } else { fallback(); }
+    function fallback() {
+      var ta = document.createElement('textarea');
+      ta.value = text; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:absolute;left:-9999px';
+      document.body.appendChild(ta); ta.select();
+      try { document.execCommand('copy'); done(); } catch (err) { btn.textContent = 'Select it above to copy'; }
+      ta.remove();
+    }
+  });
+
+  if (hint && !('content' in document.createElement('template'))) { hint.textContent = ''; }
+})();
+</script>
 
 </body>
 </html>
